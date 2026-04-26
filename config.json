@@ -1,0 +1,9 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/LLS-Addons/main/schemas/addon_info.schema.json",
+    "description": "Lua definitions for the Jeode mod framework for My Singing Monsters",
+    "name": "Jeode Lua Definitions",
+    "words": [
+        "jeode"
+    ]
+
+}
