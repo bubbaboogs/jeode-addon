@@ -1,6 +1,7 @@
 ---@meta
 
 ---@class mod
+---@deprecated
 ---A class containing functions for getting information about the mod.
 mod = {}
 

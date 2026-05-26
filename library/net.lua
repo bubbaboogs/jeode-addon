@@ -1,5 +1,28 @@
 ---@meta
 
+---@alias HttpMethod
+---| 'GET'
+---| 'POST'
+---| 'PUT'
+---| 'PATCH'
+---| 'DELETE'
+
+---@class RequestOptions
+---@field url string
+---@field method HttpMethod?
+---@field headers {[string]: string}?
+---@field body string?
+---@field query {[string]: string}?
+RequestOptions = {}
+
+---@class RequestResponse
+---@field ok boolean
+---@field statusCode number
+---@field statusMessage string e.g. "OK", "Not Found"
+---@field headers {[string]: string}
+---@field body string Binary safe, empty string if none
+RequestResponse = {}
+
 ---@class net
 ---A class containing functions for making network requests and encoding/decoding related data.
 net = {}
@@ -37,12 +60,12 @@ function net.urlDecode(value) end
 function net.urlDecode(value, binaryMode) end
 
 ---@param url string The URL to make a GET request to
----@return {ok: boolean, statusCode: number, statusMessage: string, headers: table, body: string} response The response from the server
+---@return RequestResponse response The response from the server
 ---Makes a simple GET request to the specified URL.
 function net.request(url) end
 
----@param options {url: string, method?: string, headers?: table, body?: string, query?: table} The options for the request
----@return {ok: boolean, statusCode: number, statusMessage: string, headers: table, body: string} response The response from the server
+---@param options RequestOptions The options for the request
+---@return RequestResponse response The response from the server
 ---Makes a network request with the specified options. The options table can include the following fields:
 ---- url (string, required): The URL to make the request to.
 ---- method (string, optional): The HTTP method to use (e.g. "GET", "POST", "PUT", "PATCH", "DELETE"). Defaults to "GET".

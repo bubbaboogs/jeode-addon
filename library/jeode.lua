@@ -27,4 +27,13 @@ function jeode.registerGlobal(name, value) end
 ---Runs the specified function as if it were ran by the specified mod. Useful when writing lua in xml or original lua files and you need access to mod specific functions. Currently the only real use case is detecting your mods folder, but more will come later.
 function jeode.runAsMod(modId, func) end
 
+---Sandboxed to the mods directory, e.g. require("json") loads mods/x/json.lua
+---@param modulePath string The path to the module to load relative to this mod's directory
+---@return any
+function require(modulePath) end
+
+---Accessible by all mods
+---@class shared<any, any>: { [any]: any }
+shared = {}
+
 return jeode
